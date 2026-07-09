@@ -2,11 +2,11 @@ package com.helpdesk.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
 import java.time.LocalDateTime;
 
 @Entity
@@ -24,26 +24,26 @@ public class Ticket {
     @Column(name = "ticket_number", unique = true, nullable = false)
     private String ticketNumber;
 
-    @NotNull
+    // Automatically set by the server
     @Column(name = "user_id", nullable = false)
     private Long userId;
 
-    @NotBlank
+    @NotBlank(message = "Category is required")
     @Column(nullable = false)
     private String category;
 
-    @NotBlank
+    @NotBlank(message = "Description is required")
     @Lob
     @Column(columnDefinition = "LONGTEXT", nullable = false)
     private String description;
 
-    @NotBlank
+    @NotBlank(message = "Priority is required")
     @Column(nullable = false)
-    private String priority; // HIGH, MEDIUM, LOW
+    private String priority;
 
-    @NotBlank
+    // Automatically set by the server
     @Column(nullable = false)
-    private String status; // OPEN, IN_PROGRESS, RESOLVED, CLOSED
+    private String status;
 
     @Column(name = "assigned_team")
     private String assignedTeam;
@@ -55,16 +55,20 @@ public class Ticket {
     private LocalDateTime updatedDate;
 
     @Transient
-    private String username; // Auxiliary field for UI data display without database relation
+    private String username;
 
     @PrePersist
-    protected void onCreate() {
+    public void onCreate() {
+        if (status == null || status.isBlank()) {
+            status = "OPEN";
+        }
+
         createdDate = LocalDateTime.now();
         updatedDate = LocalDateTime.now();
     }
 
     @PreUpdate
-    protected void onUpdate() {
+    public void onUpdate() {
         updatedDate = LocalDateTime.now();
     }
 }
