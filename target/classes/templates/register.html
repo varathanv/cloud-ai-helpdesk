@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Cloud AI Smart Helpdesk</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body data-page="register">
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div style="display: flex; justify-content: center; margin-bottom: 16px;">
+                    <div class="logo-icon">H</div>
+                </div>
+                <h1>Create Account</h1>
+                <p>Register to raise and track support tickets</p>
+            </div>
+            
+            <div id="errorMessage" class="badge badge-high" style="display:none; width: 100%; justify-content: center; padding: 12px; margin-bottom: 20px; border-radius: 8px;"></div>
+            <div id="successMessage" class="badge badge-resolved" style="display:none; width: 100%; justify-content: center; padding: 12px; margin-bottom: 20px; border-radius: 8px;"></div>
+
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" class="form-control" placeholder="Choose a username" required autofocus>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password (min 6 characters)</label>
+                    <input type="password" id="password" class="form-control" placeholder="Choose a password" required>
+                </div>
+                <div class="form-group">
+                    <label for="role">User Role</label>
+                    <select id="role" class="form-control" required>
+                        <option value="EMPLOYEE" selected>Employee (Filer)</option>
+                        <option value="ADMIN">Administrator (Resolver)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="margin-top: 10px;">Sign Up</button>
+            </form>
+
+            <div class="auth-footer">
+                Already have an account? <a th:href="@{/login}">Login here</a>
+            </div>
+        </div>
+    </div>
+
+    <script th:src="@{/js/app.js}"></script>
+</body>
+</html>
